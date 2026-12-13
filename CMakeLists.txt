@@ -28,7 +28,7 @@ FetchContent_MakeAvailable(raylib)
 add_executable(simulador 
     src/main.cpp
     src/RoundRobin.cpp
-    
+    src/VistaSimulador.cpp
 )
 
 target_include_directories(simulador PRIVATE include)
