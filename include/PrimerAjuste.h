@@ -93,4 +93,5 @@ public:
         }
     cout << "\n";
     }
+    vector<Bloque> getBloques() const { return bloques; }
 };
