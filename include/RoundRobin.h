@@ -28,5 +28,6 @@ public:
 
 
     void imprimir() const;              
-    void imprimirColaEnLinea() const;   
+    void imprimirColaEnLinea() const;
+    std::vector<Proceso*> getCola() const { return cola; }
 };
