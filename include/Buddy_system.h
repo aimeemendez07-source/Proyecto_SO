@@ -103,4 +103,5 @@ public:
         }
         cout << "\n";
     }
+    vector<BloqueBuddy> getBloques() const { return bloques; }
 };
