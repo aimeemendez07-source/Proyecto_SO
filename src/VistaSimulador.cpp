@@ -88,10 +88,10 @@ void VistaSimulador::dibujarMemoria(int x, int y, int ancho, int total, PrimerAj
             
             if (b.p) {
                 Color c = paleta[b.p->getID() % 10];
-                // 1. Dibujamos el fondo del bloque completo con el color apagado
+                // Dibujamos el fondo del bloque completo con el color apagado
                 DrawRectangleRounded(r, 0.1f, 6, Fade(c, 0.3f));
                 
-                // 2. Dibujamos la parte que ocupa el proceso con el color vivo
+                // Dibujamos la parte que ocupa el proceso con el color vivo
                 int wProceso = (b.p->getTam() * ancho) / total;
                 if (wProceso < 1) wProceso = 1;
                 Rectangle rProceso = { (float)posX, (float)y, (float)wProceso, (float)alto };
@@ -120,9 +120,11 @@ void VistaSimulador::dibujarCola(int x, int y, RoundRobin& rr) {
     for (Proceso* p : rr.getCola()) {
         if (cont >= 3) { DrawText("...", posX + 10, y + 10, 18, GRAY); break; }
         Color c = paleta[p->getID() % 10];
-        DrawRectangleRounded({(float)posX, (float)y, 110, 40}, 0.3f, 8, c);
-        DrawText(TextFormat("P%d [%dK]", p->getID(), p->getTam()), posX + 10, y + 10, 15, BLACK);
-        posX += 120;
+        DrawRectangleRounded({(float)posX, (float)y, 115, 45}, 0.3f, 8, c);
+        //Mostramos ID, tamaño y quantum restante
+        DrawText(TextFormat("P%d [%dK]", p->getID(), p->getTam()), posX + 8, y + 6, 14, BLACK);
+        DrawText(TextFormat("Q: %d", p->gettiempoRestante()),posX + 8, y +24, 14, DARKGREY);
+        posX += 125;
         cont++;
     }
     if (cont == 0) DrawText("Vacía", x + 10, y + 10, 16, GRAY);
