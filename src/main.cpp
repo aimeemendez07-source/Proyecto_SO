@@ -162,6 +162,7 @@ Proceso* nuevoProceso(int id, int maxMem, int maxCuanto){
 
 int main(){
     srand(time(0));
+    SetTraceLogLevel(LOG_WARNING);
     InitWindow(900,620, "Simulador SO");
     SetExitKey(KEY_NULL);
     SetTargetFPS(60);
