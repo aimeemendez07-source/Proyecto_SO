@@ -175,6 +175,7 @@ int main(){
     // Variables de estado de la simulación
     int idSig = 1;
     Proceso* pendiente = nullptr;
+    Proceso* terminado = nullptr;
     int reloj = 0, ciclo = 0, atendidos = 0, sumaAtencion = 0;
     bool pausado = false;
     float timer = 0.0f;
@@ -191,6 +192,7 @@ int main(){
                 if (buddy) delete buddy;
                 if (rr) delete rr;
                 if (pendiente) delete pendiente;
+                if (terminado) delete terminado;
                 // Inicialización de los algoritmos con los parámetros elegidos
                 ajuste = new PrimerAjuste(cfg.memMB * 1024);
                 buddy = new BuddySystem(cfg.memMB * 1024);
@@ -226,6 +228,18 @@ int main(){
                 if (timer >= (1.0f / velocidad)) {
                     timer = 0.0f;
                     ciclo++;
+                    //liberar el proceso que terminó en el ciclo anterior
+                    if (terminado) {
+                        rr->setEnEjecucion(nullptr);
+                        if (cfg.alg == 2) buddy->liberar(terminado->getID());
+                        else {
+                            ajuste->liberar(terminado->getID());
+                            ajuste->juntarHuecos();
+                        }
+                        rr->setEnEjecucion(nullptr);
+                        delete terminado;
+                        terminado = nullptr;
+                    }
                     // Intentar ingresar el proceso pendiente a la memoria
                     bool entro = (cfg.alg == 2) ? buddy->asignar(pendiente) : ajuste->asignar(pendiente);
                     if (entro) {
@@ -238,15 +252,11 @@ int main(){
                         int usado = 0;
                         Proceso* p = rr->ejecutar(usado);
                         reloj += usado;
-                        //Si el proceso terminó, se libera de la memoria y se actualizan estadísticas
+                        //Si el proceso terminó, se actualizan las estadisticas y en el siguiente ciclo se libera
                         if (p->terminado()) {
                             atendidos++;
                             sumaAtencion += (reloj - llegadas[p->getID()]);
-                            if (cfg.alg == 2) buddy->liberar(p->getID());
-                            else ajuste->liberar(p->getID());
-                            rr->setEnEjecucion(nullptr);
-                            delete p; //liberar memoriadel proceso
-                            if (cfg.alg == 1) ajuste->juntarHuecos(); //unir huecos en Primer Ajuste
+                            terminado = p;
                         }
                     } else reloj++; // Si no hay procesos, el reloj sigue avanzando
                 }
@@ -260,10 +270,11 @@ int main(){
         EndDrawing();
     }
     //Limpieza final para evitar fuga de memoria
-    if (pendiente) delete pendiente;
-    if (ajuste) delete ajuste;
-    if (buddy) delete buddy;
-    if (rr) delete rr;
+    if(terminado){ delete terminado; terminado = nullptr; } 
+    if (pendiente) { delete pendiente; pendiente = nullptr; }
+    if (ajuste){ delete ajuste; ajuste = nullptr; }
+    if (buddy) { delete buddy; buddy = nullptr; }
+    if (rr) { delete rr; rr = nullptr; }
     CloseWindow();
     return 0;
 }
