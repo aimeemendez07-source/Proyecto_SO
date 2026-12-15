@@ -85,7 +85,9 @@ void VistaSimulador::dibujarMemoria(int x, int y, int ancho, int total, PrimerAj
             int wBloque = (b.tam * ancho) / total;
             if (wBloque < 1) wBloque = 1;
             Rectangle r = { (float)posX, (float)y, (float)wBloque, (float)alto };
-            
+            // Etiqueta con el tamaño del bloque (en M si es múltiplo de 1024)
+            const char* etiqueta = (b.tam >= 1024 && b.tam % 1024 == 0) ? TextFormat("%dM", b.tam / 1024) : TextFormat("%dK", b.tam);
+            int wEtiqueta = MeasureText(etiqueta, 14);
             if (b.p) {
                 Color c = paleta[b.p->getID() % 10];
                 // Dibujamos el fondo del bloque completo con el color apagado
@@ -105,9 +107,17 @@ void VistaSimulador::dibujarMemoria(int x, int y, int ancho, int total, PrimerAj
                 if (wBloque > 28) {
                     DrawText(TextFormat("P%d", b.p->getID()), posX + 6, y + 10, 16, BLACK);
                 }
+                // Tamaño del bloque que ocupa el proceso
+                if (wEtiqueta + 8 <= wBloque) {
+                    DrawText(etiqueta, posX + 6, y + 36, 14, BLACK);
+                }
             } else {
                 DrawRectangleRounded(r, 0.1f, 6, Color{235, 235, 235, 255});
                 DrawRectangleRoundedLines(r, 0.1f, 6, GRAY);
+                // Tamaño del hueco, centrado
+                if (wEtiqueta + 8 <= wBloque) {
+                    DrawText(etiqueta, posX + (wBloque - wEtiqueta) / 2, y + 23, 14, DARKGRAY);
+                }
             }
             posX += wBloque;
         }
