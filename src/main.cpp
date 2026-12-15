@@ -156,7 +156,7 @@ Proceso* nuevoProceso(int id, int maxMem, int maxCuanto){
     //tamaño será aleatorio entre 32 y maxMen
     int tam = (rand() % (maxMem - 32 + 1))+ 32;
     //quantum también será aleatorio (mínimo 1)
-    int tiempo = (rand() % (maxCuanto) + 1;
+    int tiempo = (rand() % (maxCuanto) + 1);
     return new Proceso(id, tam, tiempo);
 }
 
