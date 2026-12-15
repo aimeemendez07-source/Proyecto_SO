@@ -123,7 +123,7 @@ void VistaSimulador::dibujarCola(int x, int y, RoundRobin& rr) {
         DrawRectangleRounded({(float)posX, (float)y, 115, 45}, 0.3f, 8, c);
         //Mostramos ID, tamaño y quantum restante
         DrawText(TextFormat("P%d [%dK]", p->getID(), p->getTam()), posX + 8, y + 6, 14, BLACK);
-        DrawText(TextFormat("Q: %d", p->gettiempoRestante()),posX + 8, y +24, 14, DARKGREY);
+        DrawText(TextFormat("Q: %d", p->gettiempoRestante()),posX + 8, y +24, 14, DARKGRAY);
         posX += 125;
         cont++;
     }
