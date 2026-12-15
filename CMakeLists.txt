@@ -33,3 +33,8 @@ add_executable(simulador
 
 target_include_directories(simulador PRIVATE include)
 target_link_libraries(simulador PRIVATE raylib)
+
+# Ocultar la consola negra (solo MinGW)
+if (MINGW)
+    target_link_options(simulador PRIVATE -mwindows)
+endif()
